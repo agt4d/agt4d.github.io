@@ -9,6 +9,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
+  <link rel="stylesheet" href="assets/viewer4d/viewer4d.css">
+  <script src="assets/viewer4d/viewer4d.js" defer></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -82,6 +84,20 @@
         </div>
       </div>
     </section>
+
+    <!-- ================= Interactive scenes ================= -->
+    <section class="section" id="interactive">
+      <div class="container is-narrow">
+        <h2 class="title">Interactive 4D Scenes</h2>
+        <p class="subtitle">Each scene is what a method reconstructs from one obstructed clip, with every Gaussian drawn as a point. Drag with the left button to rotate and with the right button to pan, scroll to zoom, and switch between <span class="bn">AGT</span> and DGGT to compare the two scenes built from the same video. The white line is the path of the dashcam and the frustum is its current pose.</p>
+      </div>
+      <div class="container is-wide">
+        <div id="viewer4d"></div>
+        <script>document.addEventListener('DOMContentLoaded', function () { AGT4D.mount(document.getElementById('viewer4d'), { base: 'assets/viewer4d/scenes' }); });</script>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
 
     <!-- ================= Abstract ================= -->
     <section class="section" id="abstract">
