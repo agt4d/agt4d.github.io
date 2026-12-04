@@ -34,6 +34,6 @@
 .v4d-views{display:inline-flex;flex-wrap:wrap;gap:.4rem}
 .v4d-thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin-top:.75rem}
 .v4d-thumbs button{padding:0;overflow:hidden;display:flex;flex-direction:column;font-size:.85rem;border-width:2px}
-.v4d-thumbs img{width:100%;aspect-ratio:518/294;object-fit:cover;display:block}
+.v4d-thumbs img,.v4d-thumbs video{width:100%;aspect-ratio:518/294;object-fit:cover;display:block;pointer-events:none}
 .v4d-thumbs span{padding:.3rem .5rem;text-align:center}
 .v4d-thumbs button.on{border-color:var(--cyan,#0086b4);font-weight:600}

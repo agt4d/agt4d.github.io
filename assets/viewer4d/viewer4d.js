@@ -490,9 +490,19 @@ void main() {
       st.list = list;
       if (list.length > 1) {
         for (const s of list) {
-          const b = el('button', '', '<img alt="" loading="lazy" src="' + base + s.key + '/' + s.thumb + '"><span>' + s.label + '</span>');
+          // the scene picker plays each clip's input video, so the obstruction is visible before a scene is opened
+          const media = s.video ? '<video muted loop playsinline preload="metadata" poster="' + base + s.key + '/' + s.thumb + '" src="' + base + s.key + '/' + s.video + '"></video>'
+                                : '<img alt="" loading="lazy" src="' + base + s.key + '/' + s.thumb + '">';
+          const b = el('button', '', media + '<span>' + s.label + '</span>');
           b.type = 'button'; b.dataset.key = s.key;
+          b.setAttribute('aria-label', s.label + ': input video');
           thumbs.append(b);
+        }
+        const vids = thumbs.querySelectorAll('video');
+        if (vids.length) {
+          new IntersectionObserver(function (entries) {
+            for (const e of entries) for (const v of vids) { if (e.isIntersecting) v.play().catch(function () {}); else v.pause(); }
+          }, { threshold: 0.1 }).observe(thumbs);
         }
         thumbs.addEventListener('click', function (e) { const b = e.target.closest('button'); if (b && b.dataset.key !== st.key) setScene(b.dataset.key); });
       }
