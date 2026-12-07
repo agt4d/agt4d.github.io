@@ -89,7 +89,7 @@
     <section class="section" id="interactive">
       <div class="container is-narrow">
         <h2 class="title">Interactive 4D Scenes</h2>
-        <p class="subtitle">Each scene is what a method reconstructs from one obstructed clip, with every Gaussian drawn as a point. Drag with the left button to rotate and with the right button to pan, scroll to zoom, and switch between <span class="bn">AGT</span> and DGGT to compare the two scenes built from the same video. The white line is the path of the dashcam and the frustum is its current pose.</p>
+        <p class="subtitle">Each scene is what a method reconstructs from one obstructed clip, with every Gaussian drawn as a point. Drag with the left button to rotate and with the right button to pan, scroll to zoom, and switch between <span class="bn">AGT</span> and the baseline method to compare the two scenes built from the same video. The white line is the path of the dashcam and the frustum is its current pose.</p>
       </div>
       <div class="container is-wide">
         <div id="viewer4d"></div>
@@ -177,7 +177,7 @@
         <div class="stats">
           <div class="stat-box"><div class="num">+3.01<small> dB</small></div><div class="lbl">PSNR over the best prior method</div></div>
           <div class="stat-box"><div class="num">0.114</div><div class="lbl">depth AbsRel, from 0.177</div></div>
-          <div class="stat-box"><div class="num">+4.93<small> dB</small></div><div class="lbl">over DGGT under heavy occlusion</div></div>
+          <div class="stat-box"><div class="num">+4.93<small> dB</small></div><div class="lbl">over the baseline method under heavy occlusion</div></div>
         </div>
 
         <div class="re-wrap">
@@ -256,7 +256,7 @@
           <table class="table">
           <thead>
           <tr><th rowspan="2" class="method">Occluder area</th><th colspan="2">≤ 10%</th><th colspan="2">10%–20%</th><th colspan="2">&gt; 20%</th></tr>
-          <tr><th>DGGT</th><th class="ours">AGT</th><th>DGGT</th><th class="ours">AGT</th><th>DGGT</th><th class="ours">AGT</th></tr>
+          <tr><th>Baseline</th><th class="ours">AGT</th><th>Baseline</th><th class="ours">AGT</th><th>Baseline</th><th class="ours">AGT</th></tr>
           </thead>
           <tbody>
           <tr><td class="method">PSNR↑</td><td>20.58</td><td class="ours">23.25<span class="delta">+2.67</span></td><td>18.86</td><td class="ours">22.52<span class="delta">+3.66</span></td><td>17.02</td><td class="ours">21.95<span class="delta">+4.93</span></td></tr>
@@ -298,7 +298,7 @@
           <tr><th>Collision</th><th>Off-road</th><th>Progress</th><th>Collision</th><th>Off-road</th><th>Progress</th></tr>
           </thead>
           <tbody>
-          <tr><td class="method">DGGT</td><td>5.2</td><td>10.4</td><td>10.0</td><td>0.30</td><td>0.14</td><td>0.92</td></tr>
+          <tr><td class="method">Baseline method</td><td>5.2</td><td>10.4</td><td>10.0</td><td>0.30</td><td>0.14</td><td>0.92</td></tr>
           <tr class="ours rule"><td class="method">AGT (Ours)</td><td>2.1</td><td>5.7</td><td>2.4</td><td>0.90</td><td>0.34</td><td>0.99</td></tr>
           </tbody>
           </table>
