@@ -1,19 +1,23 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="AGT: a feed-forward model for amodal 4D reconstruction from obstructed driving videos.">
-  <title>AGT: Amodal 4D Reconstruction from Obstructed Driving Videos</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
-  <link rel="stylesheet" href="assets/viewer4d/viewer4d.css">
-  <script src="assets/viewer4d/viewer4d.js" defer></script>
-</head>
-<body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGT: Amodal 4D Reconstruction from Obstructed Driving Videos</title>
+
+<meta name="description" content="AGT reconstructs clean 4D Gaussian scenes from obstructed driving videos in a single forward pass.">
+<meta name="theme-color" content="#f5f1ea">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AGT: Amodal 4D Reconstruction from Obstructed Driving Videos">
+<meta property="og:description" content="AGT reconstructs clean 4D Gaussian scenes from obstructed driving videos in a single forward pass.">
+<meta property="og:image" content="https://agt4d.github.io/assets/images/teaser.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ebgaramond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/viewer4d/viewer4d.css">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+<script src="assets/viewer4d/viewer4d.js" defer></script>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6Z"/><path d="M14 2v6h5M9 13h7M9 17h7"/></symbol>
       <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
@@ -31,156 +35,54 @@
       <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6ZM14 4h4v16h-4Z"/></symbol>
     </defs>
   </svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="smooth-corners" clipPathUnits="objectBoundingBox"><polygon points="1.00000,0.91927 0.99996,0.93839 0.99986,0.94628 0.99968,0.95231 0.99943,0.95735 0.99911,0.96175 0.99872,0.96567 0.99825,0.96921 0.99771,0.97245 0.99710,0.97542 0.99640,0.97816 0.99563,0.98068 0.99478,0.98302 0.99385,0.98517 0.99283,0.98716 0.99172,0.98898 0.99052,0.99065 0.98922,0.99218 0.98781,0.99356 0.98628,0.99480 0.98462,0.99590 0.98282,0.99687 0.98084,0.99770 0.97865,0.99841 0.97620,0.99898 0.97338,0.99943 0.97002,0.99975 0.96561,0.99994 0.95494,1.00000 0.04506,1.00000 0.03439,0.99994 0.02998,0.99975 0.02662,0.99943 0.02380,0.99898 0.02135,0.99841 0.01916,0.99770 0.01718,0.99687 0.01538,0.99590 0.01372,0.99480 0.01219,0.99356 0.01078,0.99218 0.00948,0.99065 0.00828,0.98898 0.00717,0.98716 0.00615,0.98517 0.00522,0.98302 0.00437,0.98068 0.00360,0.97816 0.00290,0.97542 0.00229,0.97245 0.00175,0.96921 0.00128,0.96567 0.00089,0.96175 0.00057,0.95735 0.00032,0.95231 0.00014,0.94628 0.00004,0.93839 0.00000,0.91927 0.00000,0.08073 0.00004,0.06161 0.00014,0.05372 0.00032,0.04769 0.00057,0.04265 0.00089,0.03825 0.00128,0.03433 0.00175,0.03079 0.00229,0.02755 0.00290,0.02458 0.00360,0.02184 0.00437,0.01932 0.00522,0.01698 0.00615,0.01483 0.00717,0.01284 0.00828,0.01102 0.00948,0.00935 0.01078,0.00782 0.01219,0.00644 0.01372,0.00520 0.01538,0.00410 0.01718,0.00313 0.01916,0.00230 0.02135,0.00159 0.02380,0.00102 0.02662,0.00057 0.02998,0.00025 0.03439,0.00006 0.04506,0.00000 0.95494,0.00000 0.96561,0.00006 0.97002,0.00025 0.97338,0.00057 0.97620,0.00102 0.97865,0.00159 0.98084,0.00230 0.98282,0.00313 0.98462,0.00410 0.98628,0.00520 0.98781,0.00644 0.98922,0.00782 0.99052,0.00935 0.99172,0.01102 0.99283,0.01284 0.99385,0.01483 0.99478,0.01698 0.99563,0.01932 0.99640,0.02184 0.99710,0.02458 0.99771,0.02755 0.99825,0.03079 0.99872,0.03433 0.99911,0.03825 0.99943,0.04265 0.99968,0.04769 0.99986,0.05372 0.99996,0.06161 1.00000,0.08073"/></clipPath></defs></svg>
+<div class="page" id="top"><header class="hdr"><h1 class="title">AGT: Amodal 4D Reconstruction from Obstructed Driving Videos</h1>
+<p class="authors"><span><a href="https://bodongbi.pages.dev/" target="_blank" rel="noopener">Bodong Bi</a><sup>1*</sup></span>, <span><a href="https://nuochen1203.github.io/" target="_blank" rel="noopener">Nuo Chen</a><sup>2*</sup></span>, <span><a href="https://hyxu2006.github.io/" target="_blank" rel="noopener">Hongyu Xu</a><sup>3</sup></span>, <span><a href="https://scholar.google.com/citations?user=9w1tWaUAAAAJ" target="_blank" rel="noopener">Xiaoqiang Kong</a><sup>2</sup></span>, <span><a href="https://baoru.netlify.app/" target="_blank" rel="noopener">Baoru Huang</a><sup>4</sup></span>, <span><a href="https://www.csc.liv.ac.uk/~anguyen/" target="_blank" rel="noopener">Anh Nguyen</a><sup>4</sup></span>, <span><a href="https://yangzhou.engr.tamu.edu/" target="_blank" rel="noopener">Yang Zhou</a><sup>2</sup></span>, <span><a href="https://zhiwenfan.github.io/" target="_blank" rel="noopener">Zhiwen Fan</a><sup>2&dagger;</sup></span></p>
+<p class="affs"><span><sup>1</sup>University of Michigan</span> <span><sup>2</sup>Texas A&amp;M University</span> <span><sup>3</sup>General Motors</span> <span><sup>4</sup>University of Liverpool</span></p>
+<p class="eq"><span><sup>*</sup>Equal contribution</span><span><sup>&dagger;</sup>Corresponding author</span></p>
+<div class="btns"><span class="btn off"><i class="fa-solid fa-file-lines"></i>Paper (coming soon)</span><a class="btn" href="https://github.com/phai-lab/AGT" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a><a class="btn" href="https://huggingface.co/datasets/MRBSTUDIO/AmodalDrive" target="_blank" rel="noopener"><i class="fa-solid fa-face-smile"></i>Dataset</a></div></header>
+<div class="frame vw"><video class="trailer" id="teaser-video" muted loop playsinline controls preload="metadata" poster="assets/images/teaser.webp" width="1920" height="1080" aria-label="Overview video without sound: driving policies are trained and tested in 4D reconstructed worlds built from curated data; in-the-wild driving video is abundant and diverse but obstructed, which leaves artifacts in the reconstructed scene; AGT rebuilds clean 4D scenes from the same videos."><source src="assets/videos/teaser.mp4" type="video/mp4"></video><div class="ld" aria-hidden="true"><i></i></div></div>
+<div class="cols"><nav aria-label="Sections"><button class="navt" aria-expanded="false" aria-controls="navp"><span class="navt-l">Task</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="navp" id="navp">
+<ul class="nl"><li class="dot" aria-hidden="true"></li><li><a href="#task">Task</a></li><li><a href="#videos">Videos</a></li><li><a href="#method">Method</a></li><li class="sub"><a href="#observability">Observability</a></li><li><a href="#data">Data</a></li><li><a href="#results">Results</a></li><li class="sub"><a href="#closed-loop">Closed-loop simulation</a></li><li><a href="#bibtex">Citation</a></li></ul>
+<div class="orgs-v"><a class="inst" href="https://phai-lab.github.io/" target="_blank" rel="noopener">PHAI Lab <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div></nav><main id="main">
 
-  <a class="skip-link" href="#results">Skip to results</a>
+<section id="task"><p class="kicker">Task</p><h2 class="h2">From in-the-wild driving videos to 4D Gaussian scenes</h2>
+<p class="muted sl"><span class="bn">AGT</span> reconstructs a complete 4D Gaussian scene from a driving video whose every frame is partly hidden by the hood, the dashboard, windshield reflections or watermarks. It reconstructs what some frame observes in <i>a single forward pass</i>, and generates only what <i>no frame observes</i>. It is trained on <span class="bn">Amodal</span><span class="bc">Drive</span>, a paired dataset built from web-scale real in-the-wild driving videos.</p>
+<div class="taskio taskhead" aria-hidden="true"><p><b>Input video</b>One obstructed in-the-wild dashcam clip. Pick a case.</p><span></span><p><b>Reconstructed 4D scene</b>Every Gaussian is drawn as a point. Drag to rotate, right-drag to pan, scroll to zoom, and switch between <span class="bn">AGT</span> and the baseline method. The white line is the path of the dashcam.</p></div>
+<div id="viewer4d" class="taskio"></div>
+<script>document.addEventListener('DOMContentLoaded', function () { AGT4D.mount(document.getElementById('viewer4d'), { base: 'assets/viewer4d/scenes' }); });</script>
+</section>
 
-  <nav class="nav" aria-label="Page sections">
-    <div class="nav-inner">
-      <a class="nav-brand" href="#top"><span class="mark" aria-hidden="true">4D</span><span>AGT</span></a>
-      <div class="nav-tabs">
-        <a class="nav-tab is-active" href="#top" data-spy="top">Overview</a>
-        <a class="nav-tab" href="#videos" data-spy="videos">Videos</a>
-        <a class="nav-tab" href="#method" data-spy="method">Method</a>
-        <a class="nav-tab" href="#results" data-spy="results">Results</a>
-      </div>
-      <span class="nav-note"></span>
-    </div>
-  </nav>
+<section id="videos"><p class="kicker">Videos</p><h2 class="h2">Reconstruction results</h2>
+<p class="muted sl">Each video plays the same 20 frames of one clip side by side: the input first, then the other methods, and <span class="bn">AGT</span> last. Every method receives all 20 frames and renders them back from its reconstructed scene. Use the buttons to switch between clips.</p>
+<div class="gv" data-grid="real"></div>
+<p class="figure-caption">Dashcam clips from MM-AU and BDD100K. They have no clean ground truth, and none of them is used to build <span class="bn">Amodal</span><span class="bc">Drive</span>. The other methods run their released code and weights without tuning; STORM and Instant NuRec were trained with fewer input frames.</p>
+<div class="gv" data-grid="syn"></div>
+<p class="figure-caption">Clips from the Waymo test split of <span class="bn">Amodal</span><span class="bc">Drive</span>, where a pixel-aligned clean reference exists.</p>
+</section>
 
-  <button class="scroll-to-top" id="scroll-top" type="button" title="Scroll to top" aria-label="Scroll to top"><svg class="icon"><use href="#i-up"/></svg></button>
+<section id="method"><p class="kicker">Method</p><h2 class="h2">Reconstruct what is observed, generate what is not</h2>
+<p class="muted sl">AGT reconstructs what some frame observes in a single forward pass, and generates only what no frame observes.</p>
+<div class="figure-card"><button class="figure-open" data-figure-title="Overview of AGT" aria-label="Enlarge the method overview"><img src="assets/images/fig-pipeline.webp" width="2600" height="1256" loading="lazy" decoding="async" alt="Method overview in four stages: amodal geometry recovery with masked attention and a teacher model, observability propagation from depth, cameras and the occluder mask, observed appearance reconstruction with a gate and a loss mask, and generative completion followed by scene optimization and closed-loop simulation."></button></div>
+<p class="figure-caption"><b>Overview of <span class="bn">AGT</span>.</b> Given an obstructed driving video, AGT first recovers correct geometry under the obstructed inputs with masked attention and teacher depth distillation. Second, it computes the observability of every pixel from this geometry. Third, it reconstructs appearance only in the observed regions. Finally, the unobserved regions are filled by generative completion and optimized into the Gaussian scene, which is then ready for downstream closed-loop simulation.</p>
+<h3 class="rh" id="observability">Observability across frames</h3>
+<div class="figure-card narrow"><button class="figure-open" data-figure-title="Observability across frames" aria-label="Enlarge the observability illustration"><img src="assets/images/fig-observability.webp" width="2600" height="1770" loading="lazy" decoding="async" alt="Two frames of the same scene. A road point seen directly at frame t is hidden behind the occluder at frame t+1 but still counts as observed. The region that no frame observes is marked in red."></button></div>
+<p class="figure-caption">A road point seen directly at frame <i>t</i> is hidden behind the occluder at frame <i>t</i>+1, but it has already been observed, so it still counts as observed. The red region is observed by no input frame.</p>
+</section>
 
-  <main id="main">
-    <!-- ================= Title ================= -->
-    <header class="hero" id="top">
-      <div class="container is-desktop">
-        <h1 class="publication-title"><span class="wordmark">AGT</span>: Amodal 4D Reconstruction from Obstructed Driving Videos</h1>
-        <div class="publication-authors"><span class="author"><a href="https://bodongbi.pages.dev/" target="_blank" rel="noopener">Bodong Bi</a><sup>1*</sup></span>, <span class="author"><a href="https://nuochen1203.github.io/" target="_blank" rel="noopener">Nuo Chen</a><sup>2*</sup></span>, <span class="author"><a href="https://hyxu2006.github.io/" target="_blank" rel="noopener">Hongyu Xu</a><sup>3</sup></span>, <span class="author"><a href="https://scholar.google.com/citations?user=9w1tWaUAAAAJ" target="_blank" rel="noopener">Xiaoqiang Kong</a><sup>2</sup></span>, <span class="author"><a href="https://baoru.netlify.app/" target="_blank" rel="noopener">Baoru Huang</a><sup>4</sup></span>, <span class="author"><a href="https://www.csc.liv.ac.uk/~anguyen/" target="_blank" rel="noopener">Anh Nguyen</a><sup>4</sup></span>, <span class="author"><a href="https://yangzhou.engr.tamu.edu/" target="_blank" rel="noopener">Yang Zhou</a><sup>2</sup></span>, <span class="author"><a href="https://zhiwenfan.github.io/" target="_blank" rel="noopener">Zhiwen Fan</a><sup>2&dagger;</sup></span></div>
-        <div class="publication-affiliations"><span><sup>1</sup>University of Michigan</span><span><sup>2</sup>Texas A&amp;M University</span><span><sup>3</sup>General Motors</span><span><sup>4</sup>University of Liverpool</span></div>
-        <div class="publication-note"><span><sup>*</sup>Equal contribution</span><span><sup>&dagger;</sup>Corresponding author</span></div>
-        <div class="publication-links">
-          <span class="button" title="Under review"><svg class="icon"><use href="#i-file"/></svg><span>Paper (under review)</span></span>
-          <a class="button" href="https://github.com/phai-lab/AGT" target="_blank" rel="noopener"><svg class="icon"><use href="#i-code"/></svg><span>Code</span></a>
-          <a class="button" href="https://huggingface.co/datasets/MRBSTUDIO/AmodalDrive" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span>Dataset</span></a>
-          <a class="button" href="#citation"><svg class="icon"><use href="#i-quote"/></svg><span>BibTeX</span></a>
-        </div>
-      </div>
-    </header>
+<section id="data"><p class="kicker">Data</p><h2 class="h2"><span class="bn">Amodal</span><span class="bc">Drive</span></h2>
+<p class="muted sl">1,178 real occluder layers. Every obstructed video is paired 1:1 with a clean one.</p>
+<p class="body-text">In-the-wild driving videos carry no camera poses, depth or clean targets, so they cannot supervise training directly. <span class="bn">Amodal</span><span class="bc">Drive</span> simulates them: real occluder layers are separated from internet dashcam videos by joint photometric reconstruction, their solid parts such as the <b>hood</b> and the <b>dashboard</b> are set fully opaque while windshield reflections stay translucent, and each layer is composited onto clean, fully annotated driving clips. Every obstructed video therefore has a pixel-aligned clean counterpart with cameras, depth and motion labels.</p>
+<div class="figure-card" style="margin-top:22px"><button class="figure-open" data-figure-title="AmodalDrive curation pipeline" aria-label="Enlarge the dataset curation pipeline"><img src="assets/images/fig-dataset.webp" width="2600" height="695" loading="lazy" decoding="async" alt="Curation pipeline from left to right in three steps. Harvest: occluder layers and their opacity are separated from raw dashcam videos. Opacity refinement: proposed parts such as hood, dashboard and toy are verified as opaque or translucent. Composition: a refined layer is composited onto clean frames."></button></div>
+<p class="figure-caption"><span class="bn">Amodal</span><span class="bc">Drive</span> curation pipeline. The official train/test splits of the source datasets are kept, and no occluder layer appears on both sides.</p>
+</section>
 
-    <!-- ================= Teaser video ================= -->
-    <section class="teaser" aria-label="Overview video">
-      <div class="container is-desktop">
-        <video class="teaser-video" id="teaser-video" muted loop playsinline controls preload="metadata" poster="assets/images/teaser.webp" width="1920" height="1080" aria-label="Overview video without sound: driving policies are trained and tested in 4D reconstructed worlds built from curated data; in-the-wild driving video is abundant and diverse but obstructed, which leaves artifacts in the reconstructed scene; AGT rebuilds clean 4D scenes from the same videos.">
-          <source src="assets/videos/teaser.mp4" type="video/mp4">
-        </video>
-      </div>
-    </section>
-
-    <!-- ================= TL;DR ================= -->
-    <section class="band">
-      <div class="container is-narrow">
-        <div class="tldr-box">
-          <span class="tldr-tag">TL;DR</span>
-          <span class="bn">AGT</span> reconstructs a complete 4D Gaussian scene from a driving video whose every frame is partly hidden by the hood, the dashboard, windshield reflections or watermarks. It reconstructs what some frame observes in <i>a single forward pass</i>, and generates only what <i>no frame observes</i>. It is trained on <span class="bn">Amodal</span><span class="bc">Drive</span>, a paired dataset built from web-scale real in-the-wild driving videos.
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= Interactive scenes ================= -->
-    <section class="section" id="interactive">
-      <div class="container is-narrow">
-        <h2 class="title">Interactive 4D Scenes</h2>
-        <p class="subtitle">Each scene is what a method reconstructs from one obstructed clip, with every Gaussian drawn as a point. Drag with the left button to rotate and with the right button to pan, scroll to zoom, and switch between <span class="bn">AGT</span> and the baseline method to compare the two scenes built from the same video. The white line is the path of the dashcam and the frustum is its current pose.</p>
-      </div>
-      <div class="container is-wide">
-        <div id="viewer4d"></div>
-        <script>document.addEventListener('DOMContentLoaded', function () { AGT4D.mount(document.getElementById('viewer4d'), { base: 'assets/viewer4d/scenes' }); });</script>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- ================= Abstract ================= -->
-    <section class="section" id="abstract">
-      <div class="container is-narrow">
-        <details class="fold" open>
-          <summary><h2 class="title">Abstract</h2><svg class="icon chev"><use href="#i-down"/></svg></summary>
-          <div class="content">
-            <p>With the recent advancement of 4D Gaussian Splatting (4DGS) reconstruction, autonomous driving policies are increasingly trained and evaluated in reconstructed simulation worlds. However, these reconstructions rely on clean, curated data from dedicated autonomous driving datasets, which limits their scale. In-the-wild driving videos are abundant on the web, but they carry no annotations and are obstructed by occluders, reflections and watermarks. To bridge this gap, we present <b>A</b>modal <b>G</b>aussian <b>T</b>ransformer (AGT), a feed-forward model for amodal 4D reconstruction. It reconstructs the full 4D scene from obstructed driving videos, including the parts that camera-attached occluders hide. As the camera moves, other frames observe part of each occluded region, and no input frame observes the rest. AGT therefore reconstructs the observed part from the input frames in a single forward pass and fills only the unobserved part with generative completion. To train and evaluate the model, we build AmodalDrive, a dataset synthesized from dashcam videos and curated driving datasets. Trained only on the Waymo part of AmodalDrive, AGT outperforms prior feed-forward and per-scene optimization methods by 3&nbsp;dB in PSNR on its test split. It also transfers to other datasets without fine-tuning and to real in-the-wild driving videos. In closed-loop simulation, scenes reconstructed by AGT are more consistent with a clean reference world than those of the baseline method.</p>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- ================= Videos ================= -->
-    <section class="section" id="videos">
-      <div class="container is-narrow">
-        <h2 class="title">Reconstruction Results</h2>
-        <p class="subtitle">Each video plays the same 20 frames of one clip side by side: the input first, then the other methods, and <span class="bn">AGT</span> last. Every method receives all 20 frames and renders them back from its reconstructed scene. Use the buttons to switch between clips.</p>
-      </div>
-      <div class="container is-wide">
-        <div class="gv" data-grid="real"></div>
-        <p class="figure-caption centered">Dashcam clips from MM-AU and BDD100K. They have no clean ground truth, and none of them is used to build <span class="bn">Amodal</span><span class="bc">Drive</span>. The other methods run their released code and weights without tuning; STORM and Instant NuRec were trained with fewer input frames.</p>
-        <div class="gv" data-grid="syn"></div>
-        <p class="figure-caption centered">Clips from the Waymo test split of <span class="bn">Amodal</span><span class="bc">Drive</span>, where a pixel-aligned clean reference exists.</p>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- ================= Method ================= -->
-    <section class="section" id="method">
-      <div class="container is-narrow">
-        <h2 class="title">Method Overview</h2>
-        <div class="figure-card">
-          <button class="figure-open" data-figure-title="Overview of AGT" aria-label="Enlarge the method overview"><img src="assets/images/fig-pipeline.webp" width="2600" height="1256" loading="lazy" decoding="async" alt="Method overview in four stages: amodal geometry recovery with masked attention and a teacher model, observability propagation from depth, cameras and the occluder mask, observed appearance reconstruction with a gate and a loss mask, and generative completion followed by scene optimization and closed-loop simulation."></button>
-        </div>
-        <p class="figure-caption"><b>Overview of <span class="bn">AGT</span>.</b> Given an obstructed driving video, AGT first recovers correct geometry under the obstructed inputs with masked attention and teacher depth distillation. Second, it computes the observability of every pixel from this geometry. Third, it reconstructs appearance only in the observed regions. Finally, the unobserved regions are filled by generative completion and optimized into the Gaussian scene, which is then ready for downstream closed-loop simulation.</p>
-        <details class="re-collapse">
-          <summary><svg class="icon"><use href="#i-images"/></svg> <span>Observability across frames</span> <svg class="icon chev"><use href="#i-down"/></svg></summary>
-          <div class="re-collapse-body">
-            <button class="figure-open" data-figure-title="Observability across frames" aria-label="Enlarge the observability illustration"><img src="assets/images/fig-observability.webp" width="2600" height="1770" loading="lazy" decoding="async" alt="Two frames of the same scene. A road point seen directly at frame t is hidden behind the occluder at frame t+1 but still counts as observed. The region that no frame observes is marked in red."></button>
-            <p class="figure-caption">A road point seen directly at frame <i>t</i> is hidden behind the occluder at frame <i>t</i>+1, but it has already been observed, so it still counts as observed. The red region is observed by no input frame.</p>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- ================= Dataset ================= -->
-    <section class="section" id="dataset">
-      <div class="container is-narrow">
-        <h2 class="wordmark-title"><span class="bn">Amodal</span><span class="bc">Drive</span></h2>
-        <p class="tagline">1,178 real occluder layers &middot; every obstructed video paired 1:1 with a clean one</p>
-        <div class="content">
-          <p>In-the-wild driving videos carry no camera poses, depth or clean targets, so they cannot supervise training directly. <span class="bn">Amodal</span><span class="bc">Drive</span> simulates them: real occluder layers are separated from internet dashcam videos by joint photometric reconstruction, their solid parts such as the <b>hood</b> and the <b>dashboard</b> are set fully opaque while windshield reflections stay translucent, and each layer is composited onto clean, fully annotated driving clips. Every obstructed video therefore has a pixel-aligned clean counterpart with cameras, depth and motion labels.</p>
-        </div>
-        <div class="figure-card">
-          <button class="figure-open" data-figure-title="AmodalDrive curation pipeline" aria-label="Enlarge the dataset curation pipeline"><img src="assets/images/fig-dataset.webp" width="2600" height="2424" loading="lazy" decoding="async" alt="Curation pipeline in three steps. Harvest: occluder layers and their opacity are separated from raw dashcam videos. Opacity refinement: proposed parts such as hood, dashboard and toy are verified as opaque or translucent. Composition: a refined layer is composited onto clean frames."></button>
-        </div>
-        <p class="figure-caption centered"><span class="bn">Amodal</span><span class="bc">Drive</span> curation pipeline. The official train/test splits of the source datasets are kept, and no occluder layer appears on both sides.</p>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- ================= Results ================= -->
-    <section class="section" id="results">
-      <div class="container is-narrow">
-        <h2 class="title">Benchmarking Results</h2>
-        <p class="subtitle">On the Waymo test split of <span class="bn">Amodal</span><span class="bc">Drive</span>, every method receives <b>four obstructed frames</b> and renders the held-out frames between them, which are compared with the clean frames. We compare with nine feed-forward and per-scene optimization methods:</p>
-        <div class="tags">
-          <span class="tag">DGGT</span><span class="tag">STORM</span><span class="tag">Depth Anything 3</span><span class="tag">Instant NuRec</span><span class="tag">3DGS</span><span class="tag">PVG</span><span class="tag">Deformable-GS</span><span class="tag">DC-Gaussian</span><span class="tag">RIDE-Splat</span>
-        </div>
-        <div class="stats">
-          <div class="stat-box"><div class="num">+3.01<small> dB</small></div><div class="lbl">PSNR over the best prior method</div></div>
-          <div class="stat-box"><div class="num">0.114</div><div class="lbl">depth AbsRel, from 0.177</div></div>
-          <div class="stat-box"><div class="num">+4.93<small> dB</small></div><div class="lbl">over the baseline method under heavy occlusion</div></div>
-        </div>
-
-        <div class="re-wrap">
+<section id="results"><p class="kicker">Results</p><h2 class="h2">Benchmarking results</h2>
+<p class="muted sl">On the Waymo test split of <span class="bn">Amodal</span><span class="bc">Drive</span>, every method receives <b>four obstructed frames</b> and renders the held-out frames between them, which are compared with the clean frames. We compare with nine feed-forward and per-scene optimization methods:</p>
+<div class="tags"><span class="tag">DGGT</span><span class="tag">STORM</span><span class="tag">Depth Anything 3</span><span class="tag">Instant NuRec</span><span class="tag">3DGS</span><span class="tag">PVG</span><span class="tag">Deformable-GS</span><span class="tag">DC-Gaussian</span><span class="tag">RIDE-Splat</span></div>
+<div class="stats"><div class="stat-box"><div class="num">+3.01<small> dB</small></div><div class="lbl">PSNR over the best prior method</div></div>
+          <div class="stat-box"><div class="num">0.114</div><div class="lbl">depth AbsRel, from 0.177</div></div></div>
+<div class="re-wrap">
           <div id="re-tabs" class="re-tabs"></div>
           <div id="re-metrics" class="re-metrics"></div>
           <div class="re-card">
@@ -218,81 +120,16 @@
           </table>
             </div>
           </div>
-          <p class="figure-caption centered">Methods that require camera poses are given the poses and intrinsics estimated by VGGT. The observed and unobserved regions are computed from the clean clip and are the same for all methods.</p>
-        </div>
-
-        <details class="re-collapse">
-          <summary><svg class="icon"><use href="#i-images"/></svg> <span>Qualitative examples</span> <svg class="icon chev"><use href="#i-down"/></svg></summary>
-          <div class="re-collapse-body">
-            <button class="figure-open" data-figure-title="Qualitative comparison on held-out frames" aria-label="Enlarge the qualitative comparison"><img src="assets/images/fig-qualitative.webp" width="2600" height="1352" loading="lazy" decoding="async" alt="Held-out frames of four AmodalDrive clips and two real dashcam clips in seven columns: input, ground truth, PVG, STORM, DGGT, Instant NuRec and AGT."></button>
-            <p class="figure-caption">Held-out frames from four input frames. Top: test clips of AmodalDrive. Bottom: real dashcam videos, which have no ground truth.</p>
-            <button class="figure-open" data-figure-title="Visual ablation of the model components" aria-label="Enlarge the visual ablation"><img src="assets/images/fig-ablation.webp" width="2600" height="963" loading="lazy" decoding="async" alt="Two clips in four columns: input, baseline fine-tuned on AmodalDrive, with amodal geometry recovery added, and with observed reconstruction and generative completion added."></button>
-            <p class="figure-caption">Visual ablation. Fine-tuning on AmodalDrive alone covers visible content with a road-colored blob. Amodal geometry recovery returns the Gaussians to the correct positions, and generative completion replaces the blob with sharp and plausible content.</p>
-          </div>
-        </details>
-
-        <h3 class="sub-heading">Zero-shot generalization to nuScenes and Argoverse2</h3>
-        <div class="table-container">
-          <table class="table">
-          <thead>
-          <tr><th rowspan="2" class="method">Method</th><th colspan="4">nuScenes</th><th colspan="4">Argoverse2</th></tr>
-          <tr><th>PSNR↑</th><th>SSIM↑</th><th>LPIPS↓</th><th>AbsRel↓</th><th>PSNR↑</th><th>SSIM↑</th><th>LPIPS↓</th><th>AbsRel↓</th></tr>
-          </thead>
-          <tbody>
-          <tr><td class="method">DGGT</td><td>17.30</td><td>0.584</td><td>0.326</td><td>0.209</td><td>16.72</td><td>0.571</td><td>0.303</td><td>0.201</td></tr>
-          <tr><td class="method">STORM</td><td>18.70</td><td>0.605</td><td>0.413</td><td>0.280</td><td>17.90</td><td>0.588</td><td>0.433</td><td>0.313</td></tr>
-          <tr><td class="method">Depth Anything 3</td><td>18.36</td><td>0.507</td><td>0.347</td><td>0.567</td><td>17.67</td><td>0.483</td><td>0.343</td><td>0.409</td></tr>
-          <tr><td class="method">Instant NuRec</td><td>17.94</td><td>0.545</td><td>0.400</td><td>0.331</td><td>16.22</td><td>0.488</td><td>0.541</td><td>0.456</td></tr>
-          <tr class="ours rule"><td class="method">AGT (Ours)</td><td>19.94</td><td>0.674</td><td>0.216</td><td>0.170</td><td>20.40</td><td>0.655</td><td>0.197</td><td>0.168</td></tr>
-          </tbody>
-          </table>
-        </div>
-
-        <div class="gv gv-wide" data-grid="zs"></div>
-        <p class="figure-caption centered">Zero-shot clips from nuScenes and Argoverse2. Every method receives four obstructed frames and renders all 16 frames of the clip. None of the models is fine-tuned on either dataset.</p>
-
-        <h3 class="sub-heading">Results by occlusion severity</h3>
-        <div class="table-container">
-          <table class="table">
-          <thead>
-          <tr><th rowspan="2" class="method">Occluder area</th><th colspan="2">≤ 10%</th><th colspan="2">10%–20%</th><th colspan="2">&gt; 20%</th></tr>
-          <tr><th>Baseline</th><th class="ours">AGT</th><th>Baseline</th><th class="ours">AGT</th><th>Baseline</th><th class="ours">AGT</th></tr>
-          </thead>
-          <tbody>
-          <tr><td class="method">PSNR↑</td><td>20.58</td><td class="ours">23.25<span class="delta">+2.67</span></td><td>18.86</td><td class="ours">22.52<span class="delta">+3.66</span></td><td>17.02</td><td class="ours">21.95<span class="delta">+4.93</span></td></tr>
-          <tr><td class="method">SSIM↑</td><td>0.656</td><td class="ours">0.708<span class="delta">+0.05</span></td><td>0.596</td><td class="ours">0.677<span class="delta">+0.08</span></td><td>0.555</td><td class="ours">0.668<span class="delta">+0.11</span></td></tr>
-          <tr><td class="method">LPIPS↓</td><td>0.215</td><td class="ours">0.138<span class="delta">−0.08</span></td><td>0.260</td><td class="ours">0.160<span class="delta">−0.10</span></td><td>0.323</td><td class="ours">0.202<span class="delta">−0.12</span></td></tr>
-          <tr><td class="method">AbsRel↓</td><td>0.109</td><td class="ours">0.095<span class="delta">−0.01</span></td><td>0.167</td><td class="ours">0.110<span class="delta">−0.06</span></td><td>0.225</td><td class="ours">0.148<span class="delta">−0.08</span></td></tr>
-          </tbody>
-          </table>
-        </div>
-
-        <div class="gv gv-wide" data-grid="occ"></div>
-        <p class="figure-caption centered">Two <span class="bn">Amodal</span><span class="bc">Drive</span> test clips per bin of the table above, from a small occluder to a hood and dashboard that cover more than a fifth of the frame. As in the video section, every method receives all 20 frames and renders them back.</p>
-
-        <h3 class="sub-heading">Ablation of the training data and the model components</h3>
-        <div class="table-container">
-          <table class="table">
-          <thead>
-          <tr><th rowspan="2" class="method">Setting</th><th colspan="3">Observed region</th><th colspan="3">Unobserved region</th></tr>
-          <tr><th>PSNR↑</th><th>SSIM↑</th><th>LPIPS↓</th><th>PSNR↑</th><th>LPIPS↓</th><th>DISTS↓</th></tr>
-          </thead>
-          <tbody>
-          <tr class="group"><td colspan="7">Training data, with AGT without completion</td></tr>
-          <tr><td class="method">Random masks</td><td>21.16</td><td>0.668</td><td>0.151</td><td>11.50</td><td>0.616</td><td>0.351</td></tr>
-          <tr><td class="method">+ Real opaque occluders</td><td>21.86</td><td>0.694</td><td>0.136</td><td>18.48</td><td>0.413</td><td>0.293</td></tr>
-          <tr><td class="method">+ Translucent reflections</td><td><b>22.65</b></td><td><b>0.701</b></td><td><b>0.128</b></td><td><b>19.52</b></td><td><b>0.400</b></td><td><b>0.288</b></td></tr>
-          <tr class="group"><td colspan="7">Model components</td></tr>
-          <tr><td class="method">Baseline + AmodalDrive</td><td>22.33</td><td>0.682</td><td>0.178</td><td>21.57</td><td>0.428</td><td>0.311</td></tr>
-          <tr><td class="method">+ Amodal geometry recovery</td><td>22.46</td><td>0.687</td><td>0.138</td><td>22.39</td><td>0.339</td><td>0.273</td></tr>
-          <tr><td class="method">+ Observed reconstruction &amp; generative completion</td><td><b>22.65</b></td><td><b>0.699</b></td><td><b>0.129</b></td><td><b>22.90</b></td><td><b>0.318</b></td><td><b>0.267</b></td></tr>
-          </tbody>
-          </table>
-        </div>
-
-        <h3 class="sub-heading">Closed-loop simulation against the NuRec reference world</h3>
-        <div class="table-container">
-          <table class="table">
+          
+</div>
+<p class="figure-caption">Methods that require camera poses are given the poses and intrinsics estimated by VGGT. The observed and unobserved regions are computed from the clean clip and are the same for all methods.</p>
+<details class="re-collapse">
+<summary><svg class="icon"><use href="#i-images"/></svg> <span>Qualitative examples</span> <svg class="icon chev"><use href="#i-down"/></svg></summary>
+<div class="re-collapse-body"><button class="figure-open" data-figure-title="Qualitative comparison on held-out frames" aria-label="Enlarge the qualitative comparison"><img src="assets/images/fig-qualitative.webp" width="2600" height="1352" loading="lazy" decoding="async" alt="Held-out frames of four AmodalDrive clips and two real dashcam clips in seven columns: input, ground truth, PVG, STORM, DGGT, Instant NuRec and AGT."></button>
+            <p class="figure-caption">Held-out frames from four input frames. Top: test clips of AmodalDrive. Bottom: real dashcam videos, which have no ground truth.</p></div>
+</details>
+<h3 class="rh" id="closed-loop">Closed-loop simulation against the NuRec reference world</h3>
+<div class="table-container"><table class="table">
           <thead>
           <tr><th rowspan="2" class="method">Reconstruction</th><th colspan="3">Deviation↓</th><th colspan="3">Correlation↑</th></tr>
           <tr><th>Collision</th><th>Off-road</th><th>Progress</th><th>Collision</th><th>Off-road</th><th>Progress</th></tr>
@@ -301,40 +138,45 @@
           <tr><td class="method">Baseline method</td><td>5.2</td><td>10.4</td><td>10.0</td><td>0.30</td><td>0.14</td><td>0.92</td></tr>
           <tr class="ours rule"><td class="method">AGT (Ours)</td><td>2.1</td><td>5.7</td><td>2.4</td><td>0.90</td><td>0.34</td><td>0.99</td></tr>
           </tbody>
-          </table>
-        </div>
-        <p class="figure-caption centered">Five recent driving policies are run in closed loop in AlpaSim on 150 scenes, and only the reconstruction that renders the camera is swapped. Deviation is the mean absolute difference of each driving metric from the reference over the policies, in points. Correlation is the Pearson correlation of the per-policy values.</p>
-      </div>
-    </section>
+          </table></div>
+<p class="figure-caption">Five recent driving policies are run in closed loop in AlpaSim on 150 scenes, and only the reconstruction that renders the camera is swapped. Deviation is the mean absolute difference of each driving metric from the reference over the policies, in points. Correlation is the Pearson correlation of the per-policy values.</p>
+</section>
 
-    <div class="section-divider"></div>
+<section id="bibtex"><p class="kicker">Citation</p><h2 class="h2">BibTeX</h2>
+<div class="bib"><button class="bibc" id="copy-bibtex" type="button"><i class="fa-solid fa-copy"></i><span class="copy-text">Copy</span></button><pre><code id="bibtex-code">@misc{bi2026agt,
+  title  = {AGT: Amodal 4D Reconstruction from Obstructed Driving Videos},
+  author = {Bi, Bodong and Chen, Nuo and Xu, Hongyu and Kong, Xiaoqiang and Huang, Baoru and Nguyen, Anh and Zhou, Yang and Fan, Zhiwen},
+  year   = {2026}
+}</code></pre></div>
+</section>
+</main></div>
+<footer class="foot"><a class="inst" href="https://phai-lab.github.io/" target="_blank" rel="noopener">PHAI Lab</a><a class="inst" href="https://github.com/phai-lab/AGT" target="_blank" rel="noopener">GitHub</a><p class="lic">&copy; 2026 The AGT Authors</p></footer></div>
 
-    <!-- ================= BibTeX ================= -->
-    <section class="section" id="citation">
-      <div class="container is-narrow">
-        <h2 class="title" style="text-align:left;margin-bottom:1.25rem">BibTeX</h2>
-        <div class="bibtex-wrapper">
-          <button class="copy-btn" id="copy-bibtex" type="button"><svg class="icon"><use href="#i-copy"/></svg><span class="copy-text">Copy</span></button>
-          <pre><code id="bibtex-code">@inproceedings{agt2027,
-  title     = {AGT: Amodal 4D Reconstruction from Obstructed Driving Videos},
-  author    = {Bi, Bodong and Chen, Nuo and Xu, Hongyu and Kong, Xiaoqiang and Huang, Baoru and Nguyen, Anh and Zhou, Yang and Fan, Zhiwen},
-  booktitle = {In review},
-  year      = {2027}
-}</code></pre>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container is-narrow">All assets are local: the page works fully offline. Set in Inter (SIL OFL 1.1).</div>
-  </footer>
-
-  <dialog id="figure-dialog" aria-labelledby="figure-title">
-    <div class="dialog-header"><h2 id="figure-title"></h2><button id="figure-close" class="dialog-close" aria-label="Close enlarged figure">×</button></div>
-    <div class="figure-viewport"><img id="figure-image" alt=""></div>
-  </dialog>
-
-  <script type="application/json" id="grid-data">{"real": {"title": "In-the-wild dashcam videos", "width": 1566, "height": 594, "cells": [{"label": "Dashcam video", "ours": false, "x": 0.0, "y": 0.0, "w": 33.078, "h": 49.495}, {"label": "PVG", "ours": false, "x": 33.461, "y": 0.0, "w": 33.078, "h": 49.495}, {"label": "STORM", "ours": false, "x": 66.922, "y": 0.0, "w": 33.078, "h": 49.495}, {"label": "DGGT", "ours": false, "x": 0.0, "y": 50.505, "w": 33.078, "h": 49.495}, {"label": "Instant NuRec", "ours": false, "x": 33.461, "y": 50.505, "w": 33.078, "h": 49.495}, {"label": "AGT (Ours)", "ours": true, "x": 66.922, "y": 50.505, "w": 33.078, "h": 49.495}], "cases": [{"label": "MM-AU · day", "src": "assets/videos/grid-real-a.mp4", "poster": "assets/images/grid-real-a.webp"}, {"label": "MM-AU · night", "src": "assets/videos/grid-real-b.mp4", "poster": "assets/images/grid-real-b.webp"}, {"label": "BDD100K · day", "src": "assets/videos/grid-real-c.mp4", "poster": "assets/images/grid-real-c.webp"}, {"label": "MM-AU · rural road", "src": "assets/videos/grid-real-d.mp4", "poster": "assets/images/grid-real-d.webp"}]}, "syn": {"title": "AmodalDrive test clips", "width": 2090, "height": 594, "cells": [{"label": "Obstructed input", "ours": false, "x": 0.0, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "Clean reference", "ours": false, "x": 25.072, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "PVG", "ours": false, "x": 50.144, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "STORM", "ours": false, "x": 75.215, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "DGGT", "ours": false, "x": 12.536, "y": 50.505, "w": 24.785, "h": 49.495}, {"label": "Instant NuRec", "ours": false, "x": 37.608, "y": 50.505, "w": 24.785, "h": 49.495}, {"label": "AGT (Ours)", "ours": true, "x": 62.679, "y": 50.505, "w": 24.785, "h": 49.495}], "cases": [{"label": "Day · clip 1", "src": "assets/videos/grid-syn-a.mp4", "poster": "assets/images/grid-syn-a.webp"}, {"label": "Day · clip 2", "src": "assets/videos/grid-syn-b.mp4", "poster": "assets/images/grid-syn-b.webp"}, {"label": "Day · clip 3", "src": "assets/videos/grid-syn-c.mp4", "poster": "assets/images/grid-syn-c.webp"}, {"label": "Night", "src": "assets/videos/grid-syn-d.mp4", "poster": "assets/images/grid-syn-d.webp"}]}, "zs": {"title": "Zero-shot clips", "width": 2090, "height": 594, "cells": [{"label": "Obstructed input", "ours": false, "x": 0.0, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "Clean reference", "ours": false, "x": 25.072, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "DGGT", "ours": false, "x": 50.144, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "STORM", "ours": false, "x": 75.215, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "Depth Anything 3", "ours": false, "x": 12.536, "y": 50.505, "w": 24.785, "h": 49.495}, {"label": "Instant NuRec", "ours": false, "x": 37.608, "y": 50.505, "w": 24.785, "h": 49.495}, {"label": "AGT (Ours)", "ours": true, "x": 62.679, "y": 50.505, "w": 24.785, "h": 49.495}], "cases": [{"label": "nuScenes · 1", "src": "assets/videos/grid-zs-nus-a.mp4", "poster": "assets/images/grid-zs-nus-a.webp"}, {"label": "nuScenes · 2", "src": "assets/videos/grid-zs-nus-b.mp4", "poster": "assets/images/grid-zs-nus-b.webp"}, {"label": "nuScenes · 3", "src": "assets/videos/grid-zs-nus-c.mp4", "poster": "assets/images/grid-zs-nus-c.webp"}, {"label": "Argoverse2 · 1", "src": "assets/videos/grid-zs-av2-a.mp4", "poster": "assets/images/grid-zs-av2-a.webp"}, {"label": "Argoverse2 · 2", "src": "assets/videos/grid-zs-av2-b.mp4", "poster": "assets/images/grid-zs-av2-b.webp"}, {"label": "Argoverse2 · 3", "src": "assets/videos/grid-zs-av2-c.mp4", "poster": "assets/images/grid-zs-av2-c.webp"}]}, "occ": {"title": "Clips by occluder area", "width": 2090, "height": 594, "cells": [{"label": "Obstructed input", "ours": false, "x": 0.0, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "Clean reference", "ours": false, "x": 25.072, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "PVG", "ours": false, "x": 50.144, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "STORM", "ours": false, "x": 75.215, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "DGGT", "ours": false, "x": 12.536, "y": 50.505, "w": 24.785, "h": 49.495}, {"label": "Instant NuRec", "ours": false, "x": 37.608, "y": 50.505, "w": 24.785, "h": 49.495}, {"label": "AGT (Ours)", "ours": true, "x": 62.679, "y": 50.505, "w": 24.785, "h": 49.495}], "cases": [{"label": "≤ 10% · 1", "src": "assets/videos/grid-occ-s-a.mp4", "poster": "assets/images/grid-occ-s-a.webp"}, {"label": "≤ 10% · 2", "src": "assets/videos/grid-occ-s-b.mp4", "poster": "assets/images/grid-occ-s-b.webp"}, {"label": "10%–20% · 1", "src": "assets/videos/grid-occ-m-a.mp4", "poster": "assets/images/grid-occ-m-a.webp"}, {"label": "10%–20% · 2", "src": "assets/videos/grid-occ-m-b.mp4", "poster": "assets/images/grid-occ-m-b.webp"}, {"label": "> 20% · 1", "src": "assets/videos/grid-occ-l-a.mp4", "poster": "assets/images/grid-occ-l-a.webp"}, {"label": "> 20% · 2", "src": "assets/videos/grid-occ-l-b.mp4", "poster": "assets/images/grid-occ-l-b.webp"}]}}</script>
+<dialog id="figure-dialog" aria-labelledby="figure-title">
+<div class="dialog-header"><h2 id="figure-title"></h2><button id="figure-close" class="dialog-close" aria-label="Close enlarged figure">&times;</button></div>
+<div class="figure-viewport"><img id="figure-image" alt=""></div>
+</dialog>
+<script type="application/json" id="grid-data">{"real": {"title": "In-the-wild dashcam videos", "width": 1566, "height": 594, "cells": [{"label": "Dashcam video", "ours": false, "x": 0.0, "y": 0.0, "w": 33.078, "h": 49.495}, {"label": "PVG", "ours": false, "x": 33.461, "y": 0.0, "w": 33.078, "h": 49.495}, {"label": "STORM", "ours": false, "x": 66.922, "y": 0.0, "w": 33.078, "h": 49.495}, {"label": "DGGT", "ours": false, "x": 0.0, "y": 50.505, "w": 33.078, "h": 49.495}, {"label": "Instant NuRec", "ours": false, "x": 33.461, "y": 50.505, "w": 33.078, "h": 49.495}, {"label": "AGT (Ours)", "ours": true, "x": 66.922, "y": 50.505, "w": 33.078, "h": 49.495}], "cases": [{"label": "MM-AU · day", "src": "assets/videos/grid-real-a.mp4", "poster": "assets/images/grid-real-a.webp"}, {"label": "MM-AU · night", "src": "assets/videos/grid-real-b.mp4", "poster": "assets/images/grid-real-b.webp"}, {"label": "BDD100K · day", "src": "assets/videos/grid-real-c.mp4", "poster": "assets/images/grid-real-c.webp"}, {"label": "MM-AU · rural road", "src": "assets/videos/grid-real-d.mp4", "poster": "assets/images/grid-real-d.webp"}]}, "syn": {"title": "AmodalDrive test clips", "width": 2090, "height": 594, "cells": [{"label": "Obstructed input", "ours": false, "x": 0.0, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "Clean reference", "ours": false, "x": 25.072, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "PVG", "ours": false, "x": 50.144, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "STORM", "ours": false, "x": 75.215, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "DGGT", "ours": false, "x": 12.536, "y": 50.505, "w": 24.785, "h": 49.495}, {"label": "Instant NuRec", "ours": false, "x": 37.608, "y": 50.505, "w": 24.785, "h": 49.495}, {"label": "AGT (Ours)", "ours": true, "x": 62.679, "y": 50.505, "w": 24.785, "h": 49.495}], "cases": [{"label": "Day · clip 1", "src": "assets/videos/grid-syn-a.mp4", "poster": "assets/images/grid-syn-a.webp"}, {"label": "Day · clip 2", "src": "assets/videos/grid-syn-b.mp4", "poster": "assets/images/grid-syn-b.webp"}, {"label": "Day · clip 3", "src": "assets/videos/grid-syn-c.mp4", "poster": "assets/images/grid-syn-c.webp"}, {"label": "Night", "src": "assets/videos/grid-syn-d.mp4", "poster": "assets/images/grid-syn-d.webp"}]}, "zs": {"title": "Zero-shot clips", "width": 2090, "height": 594, "cells": [{"label": "Obstructed input", "ours": false, "x": 0.0, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "Clean reference", "ours": false, "x": 25.072, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "DGGT", "ours": false, "x": 50.144, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "STORM", "ours": false, "x": 75.215, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "Depth Anything 3", "ours": false, "x": 12.536, "y": 50.505, "w": 24.785, "h": 49.495}, {"label": "Instant NuRec", "ours": false, "x": 37.608, "y": 50.505, "w": 24.785, "h": 49.495}, {"label": "AGT (Ours)", "ours": true, "x": 62.679, "y": 50.505, "w": 24.785, "h": 49.495}], "cases": [{"label": "nuScenes · 1", "src": "assets/videos/grid-zs-nus-a.mp4", "poster": "assets/images/grid-zs-nus-a.webp"}, {"label": "nuScenes · 2", "src": "assets/videos/grid-zs-nus-b.mp4", "poster": "assets/images/grid-zs-nus-b.webp"}, {"label": "nuScenes · 3", "src": "assets/videos/grid-zs-nus-c.mp4", "poster": "assets/images/grid-zs-nus-c.webp"}, {"label": "Argoverse2 · 1", "src": "assets/videos/grid-zs-av2-a.mp4", "poster": "assets/images/grid-zs-av2-a.webp"}, {"label": "Argoverse2 · 2", "src": "assets/videos/grid-zs-av2-b.mp4", "poster": "assets/images/grid-zs-av2-b.webp"}, {"label": "Argoverse2 · 3", "src": "assets/videos/grid-zs-av2-c.mp4", "poster": "assets/images/grid-zs-av2-c.webp"}]}, "occ": {"title": "Clips by occluder area", "width": 2090, "height": 594, "cells": [{"label": "Obstructed input", "ours": false, "x": 0.0, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "Clean reference", "ours": false, "x": 25.072, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "PVG", "ours": false, "x": 50.144, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "STORM", "ours": false, "x": 75.215, "y": 0.0, "w": 24.785, "h": 49.495}, {"label": "DGGT", "ours": false, "x": 12.536, "y": 50.505, "w": 24.785, "h": 49.495}, {"label": "Instant NuRec", "ours": false, "x": 37.608, "y": 50.505, "w": 24.785, "h": 49.495}, {"label": "AGT (Ours)", "ours": true, "x": 62.679, "y": 50.505, "w": 24.785, "h": 49.495}], "cases": [{"label": "≤ 10% · 1", "src": "assets/videos/grid-occ-s-a.mp4", "poster": "assets/images/grid-occ-s-a.webp"}, {"label": "≤ 10% · 2", "src": "assets/videos/grid-occ-s-b.mp4", "poster": "assets/images/grid-occ-s-b.webp"}, {"label": "10%–20% · 1", "src": "assets/videos/grid-occ-m-a.mp4", "poster": "assets/images/grid-occ-m-a.webp"}, {"label": "10%–20% · 2", "src": "assets/videos/grid-occ-m-b.mp4", "poster": "assets/images/grid-occ-m-b.webp"}, {"label": "> 20% · 1", "src": "assets/videos/grid-occ-l-a.mp4", "poster": "assets/images/grid-occ-l-a.webp"}, {"label": "> 20% · 2", "src": "assets/videos/grid-occ-l-b.mp4", "poster": "assets/images/grid-occ-l-b.webp"}]}}</script>
+<script>
+document.querySelectorAll(".vw").forEach(w => {
+  const v = w.querySelector("video"), bar = w.querySelector(".ld i");
+  const fill = () => { if (v.duration && v.buffered.length) bar.style.width = Math.min(100, v.buffered.end(v.buffered.length - 1) / v.duration * 100) + "%"; };
+  const busy = () => { if (v.readyState < 4) w.classList.add("loading"); fill(); };
+  v.addEventListener("play", busy); v.addEventListener("waiting", busy); v.addEventListener("progress", fill);
+  v.addEventListener("canplaythrough", () => { fill(); w.classList.remove("loading"); });
+  v.addEventListener("playing", () => w.classList.remove("loading"));
+});
+const nav = document.querySelector(".cols nav"), navt = nav.querySelector(".navt"), navl = nav.querySelector(".navt-l");
+const setOpen = o => { nav.classList.toggle("open", o); navt.setAttribute("aria-expanded", String(o)); };
+navt.addEventListener("click", e => { e.stopPropagation(); setOpen(!nav.classList.contains("open")); });
+nav.querySelectorAll(".navp a[href^='#']").forEach(a => a.addEventListener("click", () => setOpen(false)));
+document.addEventListener("click", e => { if (!nav.contains(e.target)) setOpen(false); });
+addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
+new IntersectionObserver(es => { const away = !es[0].isIntersecting; nav.classList.toggle("shown", away); if (!away) setOpen(false); }).observe(document.querySelector(".hdr"));
+const ls = [...document.querySelectorAll(".nl a")], ss = ls.map(a => document.querySelector(a.getAttribute("href")));
+const dot = document.querySelector(".nl .dot");
+function spy() { let k = 0; ss.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .35) k = i; }); ls.forEach((a, i) => a.classList.toggle("on", i === k)); navl.textContent = ls[k].textContent; const ra = ls[k].getBoundingClientRect(), ru = dot.parentElement.getBoundingClientRect(); dot.style.top = (ra.top - ru.top + ra.height / 2 - 3) + "px"; }
+addEventListener("scroll", spy, { passive: true }); addEventListener("resize", spy); spy();
+</script>
 </body>
 </html>
