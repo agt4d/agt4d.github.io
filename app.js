@@ -75,7 +75,6 @@ const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}
     });
 
     video.style.clipPath = 'polygon(' + group.cells.map(c => [[c.x, c.y], [c.x + c.w, c.y], [c.x + c.w, c.y + c.h], [c.x, c.y + c.h], [c.x, c.y], [0, 0]].map(p => p[0] + '% ' + p[1] + '%').join(',')).join(',') + ')';
-    video.style.clipPath = 'polygon(' + group.cells.map(c => [[c.x, c.y], [c.x + c.w, c.y], [c.x + c.w, c.y + c.h], [c.x, c.y + c.h], [c.x, c.y], [0, 0]].map(p => p[0] + '% ' + p[1] + '%').join(',')).join(',') + ')';
     const button = document.createElement('button');
     button.className = 'gv-playbtn';
     button.type = 'button';
